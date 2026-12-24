@@ -323,13 +323,13 @@ export default function App() {
   if (result.kind === "error" || !state) {
     return (
       <main className="bridge">
-        <h1>Bridge</h1>
+        <h1>Agent Starship</h1>
         <p className="bridge-note">Cannot reach the bridge. Trying again.</p>
       </main>
     );
   }
 
-  // The PC's contact only: Pi traffic neither raises nor clears the banner (the Pi has its own chip).
+  // The main ship's contact only: the server deck neither raises nor clears the banner (it has its own chip).
   const pcLast = pcSeen(state);
   const offlineText = isOffline(state)
     ? `Ship at rest, ${pcLast === null ? "no contact yet" : `last contact ${shipTime(pcLast)}`}`
@@ -389,11 +389,11 @@ export default function App() {
                   night={isNight(state.now)}
                   shuttle={shuttle}
                   viewscreenText={
-              // Quiet only when nothing has finished this hour and nobody is at work or waiting.
-              counts.finishedThisHour + counts.atWork + counts.waiting > 0
-                ? `${counts.finishedThisHour} finished this hour`
-                : "All quiet"
-            }
+                    // Quiet only when nothing has finished this hour and nobody is at work or waiting.
+                    counts.finishedThisHour + counts.atWork + counts.waiting > 0
+                      ? `${counts.finishedThisHour} finished this hour`
+                      : "All quiet"
+                  }
                   cheers={cheers}
                   followId={filmOn ? null : followId}
                   onFollowEnd={endFollow}
@@ -423,6 +423,8 @@ export default function App() {
       ) : (
         flat
       )}
+      {/* A recording of film mode still says what it shows. */}
+      {filmOn && <p className="film-note">Simulated demo</p>}
       {filmOn && (
         <button
           ref={exitFilmRef}

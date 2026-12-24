@@ -3,14 +3,14 @@ export type StationMeta = {
   key: string;
   name: string;
   division: string;
-  /** Set on stations fed from the home server (a Raspberry Pi). */
+  /** Set on the stations of the server deck, which has a chip of its own in the top bar. */
   machine?: "pi";
   comingSoon?: boolean;
 };
 
 export type ServerStatus = "working" | "waiting" | "idle";
 
-/** A station as the server reports it. All times are unix seconds. */
+/** One station's state. All times are unix seconds. */
 export type ServerStation = {
   status: ServerStatus;
   label: string | null;
@@ -25,7 +25,7 @@ export type LogKind = "start" | "waiting" | "finished";
 
 export type LogLine = { at: number; station: string; kind: LogKind };
 
-/** The JSON the server returns. */
+/** The whole ship at one moment. */
 export type BridgeState = {
   now: number;
   /** Kept for readers that predate sources: the same as lastSeen.pc. */

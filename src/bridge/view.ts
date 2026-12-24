@@ -30,13 +30,13 @@ export function bubbleWord(text: string): string {
   return LABEL_WORD[label ?? (text.startsWith(LABEL_WORD.briefing) ? "briefing" : "working")];
 }
 
-/** A PC that has been quiet longer than this is treated as off. */
+/** A ship that has been quiet longer than this is treated as at rest. */
 const OFFLINE_AFTER_SECONDS = 600;
 
 const nameOf = (key: string | null, stations: StationMeta[]): string =>
   stations.find((s) => s.key === key)?.name ?? key ?? "";
 
-/** The words for what a working station is doing (label words are fixed by the server). */
+/** The words for what a working station is doing (the label words are the keys of LABEL_TEXT). */
 export function labelText(
   label: string | null,
   target: string | null,
@@ -74,7 +74,7 @@ export function stationViews(state: BridgeState, stations: StationMeta[]): Stati
   });
 }
 
-/** When the PC was last heard from (lastSeen.pc, or the older pcLastSeen), null when never. */
+/** When the main ship was last heard from (lastSeen.pc, or the older pcLastSeen), null when never. */
 export const pcSeen = (state: BridgeState): number | null =>
   state.lastSeen?.pc ?? state.pcLastSeen ?? null;
 
@@ -83,7 +83,7 @@ export function isOffline(state: BridgeState): boolean {
   return seen === null || state.now - seen > OFFLINE_AFTER_SECONDS;
 }
 
-/** True when the Raspberry Pi has been heard from in the last 10 minutes. */
+/** True when the server deck has been heard from in the last 10 minutes. */
 export function piOnline(state: BridgeState): boolean {
   const seen = state.lastSeen?.pi ?? null;
   return seen !== null && state.now - seen <= OFFLINE_AFTER_SECONDS;
@@ -91,12 +91,12 @@ export function piOnline(state: BridgeState): boolean {
 
 export type PiChip = { state: "online" | "seen" | "never"; text: string };
 
-/** The top bar's Pi indicator: online, its last contact (ship time, HH:MM), or never heard from. */
+/** The top bar's server indicator: online, its last contact (ship time, HH:MM), or never heard from. */
 export function piChip(state: BridgeState): PiChip {
   const seen = state.lastSeen?.pi ?? null;
-  if (seen === null) return { state: "never", text: "Pi not connected yet" };
-  if (piOnline(state)) return { state: "online", text: "Pi online" };
-  return { state: "seen", text: `Pi last contact ${shipTime(seen)}` };
+  if (seen === null) return { state: "never", text: "Server not connected yet" };
+  if (piOnline(state)) return { state: "online", text: "Server online" };
+  return { state: "seen", text: `Server last contact ${shipTime(seen)}` };
 }
 
 export type CrewGroup = { room: RoomKey | null; title: string; accent: string; stations: StationView[] };

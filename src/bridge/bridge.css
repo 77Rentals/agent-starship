@@ -91,7 +91,36 @@ body {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.16em;
+}
+
+/* Phones: without the end cap, the demo label fits beside the title. */
+@media (max-width: 600px) {
+  .bar-cap {
+    display: none;
+  }
+}
+
+/* What this page is, on a row of its own. */
+.bar-about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.bar-about a {
+  color: var(--science);
+}
+
+.bar-about a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .bar-segments {
@@ -1241,6 +1270,11 @@ body {
     column-gap: 7px;
     letter-spacing: 0.07em;
   }
+
+  /* The end cap is only decoration: its room goes to the readouts. */
+  .bar-cap {
+    display: none;
+  }
 }
 
 .bar-count::before {
@@ -1280,7 +1314,7 @@ body {
   order: 3;
 }
 
-/* The Raspberry Pi's contact, apart from the PC's: lit in the Pi deck's colour while it talks. */
+/* The server deck's contact, apart from the main ship's: lit in that deck's colour while it talks. */
 .bar-pi {
   display: inline-flex;
   align-items: center;
@@ -1875,6 +1909,25 @@ body {
   opacity: 0.25;
 }
 
+.film-note {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: calc(12px + env(safe-area-inset-left));
+  z-index: 50;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px dashed var(--command);
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.82);
+  color: var(--command);
+  font-family: var(--label-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 /* No :hover here: the button appears under the cursor that clicked Film mode. */
 .film-exit:focus-visible {
   opacity: 1;
@@ -2015,6 +2068,11 @@ body {
   .bar-sound-wrap,
   .bar-film {
     order: 0;
+  }
+
+  /* Under the readouts, so it never takes their room. */
+  .bar-about {
+    order: 1;
   }
 
   .bar-film {

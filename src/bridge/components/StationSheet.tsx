@@ -5,7 +5,7 @@ import { shipTime, logText } from "../view";
 
 type Props = {
   view: StationView;
-  /** This station's log lines, oldest first, as the server sends them. */
+  /** This station's log lines, oldest first. */
   log: LogLine[];
   onClose: () => void;
   /** Only passed when the 3D world is on: the camera follows this crew member. */

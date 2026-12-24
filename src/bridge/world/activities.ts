@@ -85,7 +85,7 @@ const LOUNGE = makeRing(
   ].map(spot),
 );
 
-/** The Pi crew live on another machine and stay on the Pi deck, walking its rest corner. */
+/** The server crew stay on their own deck, walking its rest corner. */
 const PI = makeRing(
   "pi",
   live.filter((s) => s.machine === "pi").map((s) => s.key),
@@ -204,7 +204,7 @@ function pairUp(idle: string[], nowSec: number): Map<string, { seat: ActivitySpo
 
 /**
  * Off-duty activity for every idle station at `nowSec`, from the stations and the time alone.
- * The main ship's crew share the lounge and Engineering; the Pi crew never leave the Pi deck.
+ * The main ship's crew share the lounge and Engineering; the server crew never leave the server deck.
  * Stations the ship has no lane for are left out; callers keep a fallback for them.
  */
 export function planIdle(idle: string[], nowSec: number): Record<string, IdlePlan> {

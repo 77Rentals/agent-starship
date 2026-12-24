@@ -98,59 +98,6 @@ export function screenTexture(): THREE.Texture {
   });
 }
 
-/** The big operations wall display: charts and a booking grid. */
-export function opsDisplayTexture(): THREE.Texture {
-  return cached("ops-display", () => {
-    const [c, g] = canvas(1024, 192);
-    g.fillStyle = "#141a2c";
-    g.fillRect(0, 0, 1024, 192);
-    g.strokeStyle = "rgba(255, 255, 255, 0.08)";
-    g.lineWidth = 1;
-    for (let x = 0; x < 1024; x += 32) {
-      g.beginPath();
-      g.moveTo(x, 0);
-      g.lineTo(x, 192);
-      g.stroke();
-    }
-    const rnd = seeded(11);
-    const lines = ["#ff8a80", "#ffffff", "#ffcf6e"];
-    lines.forEach((color, k) => {
-      g.strokeStyle = color;
-      g.lineWidth = 3;
-      g.beginPath();
-      let y = 60 + k * 40;
-      for (let x = 20; x <= 600; x += 20) {
-        y = Math.max(20, Math.min(172, y + (rnd() - 0.5) * 30));
-        if (x === 20) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      }
-      g.stroke();
-    });
-    for (let row = 0; row < 6; row++) {
-      for (let col = 0; col < 12; col++) {
-        const on = rnd() < 0.55;
-        g.fillStyle = on ? "rgba(255, 120, 110, 0.85)" : "rgba(255, 255, 255, 0.12)";
-        g.fillRect(650 + col * 30, 22 + row * 26, 24, 18);
-      }
-    }
-    return finish(c);
-  });
-}
-
-/** Room name painted on the floor. */
-export function labelTexture(text: string, color: string): THREE.Texture {
-  return cached(`label:${text}:${color}`, () => {
-    const [c, g] = canvas(1024, 192);
-    g.fillStyle = color;
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.font = '700 112px "Bahnschrift", "DIN Alternate", "Arial Narrow", system-ui, sans-serif';
-    const label = text.toUpperCase().split("").join(String.fromCharCode(8202));
-    g.fillText(label, 512, 100, 980);
-    return finish(c);
-  });
-}
-
 /** A soft round glow, used under holograms and for the nebula behind the ship. */
 export function glowTexture(): THREE.Texture {
   return cached("glow", () => {

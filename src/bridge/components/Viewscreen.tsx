@@ -1,7 +1,7 @@
 type Props = {
   /** Formatted log lines, newest first. */
   log: string[];
-  /** Shown across the screen when the PC has gone quiet. */
+  /** Shown across the screen when the ship has gone quiet. */
   offlineText?: string;
 };
 

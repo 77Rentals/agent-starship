@@ -130,17 +130,17 @@ describe("lastSeen", () => {
 
 describe("piChip", () => {
   it("says the Pi is online when it was heard from in the last 10 minutes", () => {
-    expect(piChip(blankState({ now: 10000, lastSeen: { pc: null, pi: 10000 - 30 } }))).toEqual({ state: "online", text: "Pi online" });
+    expect(piChip(blankState({ now: 10000, lastSeen: { pc: null, pi: 10000 - 30 } }))).toEqual({ state: "online", text: "Server online" });
   });
   it("gives the last contact on the ship clock once the Pi has been quiet", () => {
     const seen = 1793455320 - 3600;
     expect(piChip(blankState({ now: 1793455320, lastSeen: { pc: 1793455320, pi: seen } }))).toEqual({
       state: "seen",
-      text: `Pi last contact ${shipTime(seen)}`,
+      text: `Server last contact ${shipTime(seen)}`,
     });
   });
   it("says not connected yet when the Pi was never heard from, or the server predates sources", () => {
-    const never = { state: "never", text: "Pi not connected yet" };
+    const never = { state: "never", text: "Server not connected yet" };
     expect(piChip(blankState({ lastSeen: { pc: 1, pi: null } }))).toEqual(never);
     expect(piChip(blankState())).toEqual(never);
   });
@@ -160,13 +160,13 @@ describe("crewGroups", () => {
       "Operations",
       "Science lab",
       "Shuttle bay",
-      "Pi deck",
+      "Server deck",
       "Comms",
     ]);
     expect(groups.flatMap((g) => g.stations)).toHaveLength(stations.length);
     const keysOf = (title: string) => groups.find((g) => g.title === title)?.stations.map((v) => v.key);
     expect(keysOf("Bridge")).toEqual(["captain"]);
-    expect(keysOf("Pi deck")).toEqual(["home-server", "ai-scout", "clips", "portrait"]);
+    expect(keysOf("Server deck")).toEqual(["home-server", "ai-scout", "clips", "portrait"]);
     expect(keysOf("Comms")).toEqual(["chat-bot", "lookout"]);
     expect(keysOf("Shuttle bay")).toEqual(["away-team"]);
     expect(keysOf("Ops center")).toHaveLength(8);

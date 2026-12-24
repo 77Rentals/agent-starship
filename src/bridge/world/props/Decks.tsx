@@ -9,7 +9,7 @@ import { local } from "./Labs";
 import { WALL_T, roomOf } from "./plan";
 
 /*
- * The Ops center (the channel team's long room) and the Pi deck (the Raspberry Pi's crew and
+ * The Ops center (the channel team's long room) and the server deck (its own crew and
  * their rest corner). Everything static goes into the shared batches; the board's bars are
  * the only moving part, one instanced mesh.
  */
@@ -175,7 +175,7 @@ function planter(b: Builder, len: number): void {
   }
 }
 
-/* ---------- Pi deck ---------- */
+/* ---------- Server deck ---------- */
 
 const RACK_UNITS = 6;
 const RACK_W = 0.38;
@@ -316,7 +316,7 @@ function extras() {
 }
 
 /**
- * The Pi deck's wall pieces as drawn. The camera looks from the south west, so things on the
+ * The server deck's wall pieces as drawn. The camera looks from the south west, so things on the
  * west wall that face east show it their backs: the rack, the clapper and the portrait turn to
  * face down the room (the rack also backs into its corner, clear of the first desk).
  */

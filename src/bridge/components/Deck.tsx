@@ -10,10 +10,10 @@ type Seat = { row: number; col: number; lift: number };
 // row of six sits between the seats of the front row of seven, and the lift
 // (px, scaled in CSS) bends both rows into an arc around the Captain's chair.
 // The two stations still coming online take the wing ends of the front arc. Below the arc,
-// two straight rows of six: the Ops center, then its last two desks and the Pi deck's crew.
+// two straight rows of six: the Ops center, then its last two desks and the server deck's crew.
 const SEATS: Record<string, Seat> = {
-  "blog": { row: 1, col: 2, lift: 0 },
-  "newsletter": { row: 1, col: 4, lift: 14 },
+  blog: { row: 1, col: 2, lift: 0 },
+  newsletter: { row: 1, col: 4, lift: 14 },
   "seo-audit": { row: 1, col: 6, lift: 22 },
   listings: { row: 1, col: 8, lift: 22 },
   social: { row: 1, col: 10, lift: 14 },

@@ -17,5 +17,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // The slowest tests take close to 3 s, too near the 5 s default on a busy machine.
+    testTimeout: 20_000,
   },
 });

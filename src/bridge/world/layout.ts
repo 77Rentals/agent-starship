@@ -1,7 +1,7 @@
 /*
  * Floor plan, seen from above (x runs left to right, z runs down the page, metres).
  *
- *              Pi deck       ops (red)       Ops center (8 consoles)          bridge
+ *              Server deck   ops (red)       Ops center (8 consoles)          bridge
  *   comms      x -14..-9     x -8..1.5       x 2.5..19.5                      x 20..25
  *   x -19.5..-15  z -9..-1   z -9..-1        z -9..-1                         z -4..4
  *   z -2.5..2.5
@@ -12,7 +12,7 @@
  *
  * One straight corridor runs along x from -15 to 20 at z = 0 and is 2 m wide
  * (z from -1 to 1). The comms room closes the west end, the bridge closes the
- * east end. North of the corridor sit the Pi deck (the Raspberry Pi's crew and
+ * east end. North of the corridor sit the server deck (its own crew and
  * their rest corner), Operations and the Ops center; south of it Engineering,
  * the science lab, the shuttle bay and the crew lounge. Every door sits on the
  * room edge that faces the corridor, and crew walk door to corridor point.
@@ -47,7 +47,7 @@ export const ROOMS: Room[] = [
   { key: "engineering", name: "Engineering", x: -14, z: 1, w: 4.5, d: 7, door: [-11.75, 1], accent: "#3FC1C9" },
   { key: "lounge", name: "Crew lounge", x: 9.5, z: 1, w: 10, d: 8, door: [14.8, 1], accent: "#4CB89A" },
   { key: "opscenter", name: "Ops center", x: 2.5, z: -9, w: 17, d: 8, door: [11, -1], accent: "#F08A4B" },
-  { key: "pideck", name: "Pi deck", x: -14, z: -9, w: 5, d: 8, door: [-10.4, -1], accent: "#D6336C" },
+  { key: "pideck", name: "Server deck", x: -14, z: -9, w: 5, d: 8, door: [-10.4, -1], accent: "#D6336C" },
 ];
 
 /**
@@ -78,7 +78,7 @@ const W = -Math.PI / 2;
 
 /** The Ops center's eight desks along its north wall, west to east, 2 m apart. */
 const OPS_CENTER = ["marketplace", "orders", "partners", "data-sync", "ops-lead", "revenue", "customers", "channels"];
-/** The Pi deck's four desks along its west wall, north to south. */
+/** The server deck's four desks along its west wall, north to south. */
 const PI_DECK = ["home-server", "ai-scout", "clips", "portrait"];
 
 export const CONSOLES: Record<string, Console> = {
@@ -88,8 +88,8 @@ export const CONSOLES: Record<string, Console> = {
   "daily-social": { room: "ops", pos: [-2.8, -7.3], facing: N },
   "pricing-north": { room: "ops", pos: [-0.8, -7.3], facing: N },
   "pricing-south": { room: "ops", pos: [1, -7.3], facing: N },
-  "blog": { room: "science", pos: [-6.8, 7.3], facing: 0 },
-  "newsletter": { room: "science", pos: [-4.6, 7.3], facing: 0 },
+  blog: { room: "science", pos: [-6.8, 7.3], facing: 0 },
+  newsletter: { room: "science", pos: [-4.6, 7.3], facing: 0 },
   "seo-audit": { room: "science", pos: [-2.4, 7.3], facing: 0 },
   outreach: { room: "science", pos: [-0.2, 7.3], facing: 0 },
   "away-team": { room: "shuttle", pos: [7.4, 3.4], facing: E },
@@ -116,7 +116,7 @@ export type ActivityKind = "sofa" | "replicator" | "chess" | "window" | "reading
  * Places an idle crew member can spend a slot at. `facing` is where the figure looks
  * (a nap lies along the bench, head toward `facing`). Chess and chat spots come in pairs
  * that name each other and face each other. The lounge and Engineering spots are for the
- * main ship's crew; the Pi deck's are only for the Pi crew (activities.ts).
+ * main ship's crew; the server deck's are only for the server crew (activities.ts).
  */
 export type ActivitySpot = { id: string; kind: ActivityKind; room: RoomKey; pos: Vec; facing: number; pair?: string };
 
@@ -162,7 +162,7 @@ export const ACTIVITY_SPOTS: ActivitySpot[] = [
  * Things the scene draws, `facing` being the way the front of the piece looks.
  * kinds: sofa, armchair, coffee-table, bar, replicator, chess-table, window, bench, plant,
  * crate, shuttle, lift-robot, wall-map, status-panel, globe, tubes, microscope, core, conduit,
- * wall-board (the Ops center's big channel board), server-rack, pi-board (a tiny Raspberry Pi
+ * wall-board (the Ops center's big channel board), server-rack, pi-board (a tiny circuit
  * board), portrait-frame (Talking portrait), clapper (Video clips), rest-bench.
  * A sofa piece seats two (its activity spots sit 0.45 m either side of its centre), and so does
  * a rest-bench (seats along its length, sitting like on a sofa); an armchair seats one at its

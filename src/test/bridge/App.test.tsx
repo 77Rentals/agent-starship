@@ -169,7 +169,7 @@ describe("Bridge App", () => {
     });
   }
 
-  it("renders the stations on a 200", async () => {
+  it("renders the stations from a good poll", async () => {
     fetchMock.mockImplementation(() => ok(okBody()));
     await mount();
     expect(screen.getByText("Captain's chair")).toBeInTheDocument();
@@ -214,6 +214,17 @@ describe("Bridge App", () => {
     expect(screen.getByText("Simulated demo")).toBeVisible();
   });
 
+  it("says what it is and links to the source", async () => {
+    fetchMock.mockImplementation(() => ok(okBody()));
+    await mount();
+    expect(screen.getByRole("heading", { level: 1, name: "Agent Starship" })).toBeVisible();
+    expect(screen.getByText("AI agents at work, shown as a toy crew")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Source on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/77Rentals/agent-starship",
+    );
+  });
+
   it("shows the offline banner with the last contact time", async () => {
     fetchMock.mockImplementation(() => ok(okBody({ pcLastSeen: NOW - 700 })));
     await mount();
@@ -232,7 +243,7 @@ describe("Bridge App", () => {
     );
     await mount();
     expect(screen.getByText(/^Ship at rest, last contact \d{2}:\d{2}$/)).toBeInTheDocument();
-    expect(screen.getByText("Pi online")).toBeInTheDocument();
+    expect(screen.getByText("Server online")).toBeInTheDocument();
   });
 
   it("takes the PC contact time from lastSeen.pc", async () => {
@@ -251,20 +262,20 @@ describe("Bridge App", () => {
     it("says the Pi is online", async () => {
       fetchMock.mockImplementation(() => ok(okBody({ lastSeen: { pc: NOW - 5, pi: NOW - 40 } })));
       await mount();
-      expect(screen.getByText("Pi online")).toHaveAttribute("data-state", "online");
+      expect(screen.getByText("Server online")).toHaveAttribute("data-state", "online");
     });
 
     it("gives the last contact when the Pi has gone quiet, even with the PC online", async () => {
       fetchMock.mockImplementation(() => ok(okBody({ lastSeen: { pc: NOW - 5, pi: NOW - 3600 } })));
       await mount();
-      expect(screen.getByText(/^Pi last contact \d{2}:\d{2}$/)).toHaveAttribute("data-state", "seen");
+      expect(screen.getByText(/^Server last contact \d{2}:\d{2}$/)).toHaveAttribute("data-state", "seen");
       expect(screen.queryByText(/Ship at rest/)).not.toBeInTheDocument();
     });
 
     it("says not connected yet when the Pi was never heard from", async () => {
       fetchMock.mockImplementation(() => ok(okBody()));
       await mount();
-      expect(screen.getByText("Pi not connected yet")).toHaveAttribute("data-state", "never");
+      expect(screen.getByText("Server not connected yet")).toHaveAttribute("data-state", "never");
     });
   });
 
@@ -767,10 +778,10 @@ describe("Bridge App", () => {
         "Operations",
         "Science lab",
         "Shuttle bay",
-        "Pi deck",
+        "Server deck",
         "Comms",
       ]);
-      const pi = within(panel).getByRole("group", { name: "Pi deck" });
+      const pi = within(panel).getByRole("group", { name: "Server deck" });
       expect(within(pi).getAllByRole("button").map((b) => b.getAttribute("id"))).toEqual([
         "station-home-server",
         "station-ai-scout",
@@ -884,6 +895,13 @@ describe("Bridge App", () => {
       expect(lines[0]).toHaveTextContent("Social media needs you");
     });
 
+    it("keeps saying the demo is simulated in film mode", async () => {
+      fetchMock.mockImplementation(() => ok(deckBody()));
+      await mount();
+      fireEvent.click(screen.getByRole("button", { name: "Film mode" }));
+      expect(screen.getByText("Simulated demo")).toBeVisible();
+    });
+
     it("film mode hides the panels and Escape brings them back", async () => {
       fetchMock.mockImplementation(() => ok(deckBody()));
       await mount();
@@ -932,7 +950,7 @@ describe("Bridge App", () => {
           "Operations",
           "Science lab",
           "Shuttle bay",
-          "Pi deck",
+          "Server deck",
           "Crew lounge",
           "Engineering",
           "Comms",

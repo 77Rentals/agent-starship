@@ -120,7 +120,7 @@ export function stool(b: Builder, color = ACCENT): void {
 const WIN_W = 4.4;
 const WIN_H = 1.15;
 const WIN_Y = 0.45;
-/** The Pi deck is narrow, so its window is too. */
+/** The server deck is narrow, so its window is too. */
 const ROOM_WIN_W: Partial<Record<RoomKey, number>> = { pideck: 2.6 };
 export const windowWidth = (p: Furniture): number => ROOM_WIN_W[p.room] ?? WIN_W;
 

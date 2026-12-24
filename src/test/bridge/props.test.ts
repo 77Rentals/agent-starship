@@ -17,7 +17,7 @@ import {
 import { HOLD_MS, createPace, markProps, paceFlags } from "@/bridge/world/pace";
 import { ROBOT_LOOP, type Vec } from "@/bridge/world/layout";
 
-/** Unix seconds for a wall-clock time ship time (UTC-5 all year). */
+/** Unix seconds for a time on the ship clock (UTC-5 all year). */
 const shipAt = (h: number, m = 0) => Date.UTC(2026, 9, 31, h + 5, m) / 1000;
 const at = (x: number, z: number) => ({ x, z });
 

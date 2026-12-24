@@ -7,8 +7,8 @@ export type Reaction = { station: string; kind: "complete" };
 /**
  * What changed between two good polls that the ship should react to: a station that was
  * working or waiting, is now idle, and has a "finished" log line since the previous poll.
- * The line matters: the server also drops a session that went quiet for 15 minutes, which
- * turns the station idle without logging anything, and that is no mission complete.
+ * The line matters: a station can also turn idle without a "finished" line, such as when a
+ * session is dropped for going quiet, and that is no mission complete.
  * Nothing on first load (prev is null), so opening the page never replays old work. Pass the
  * last good state as prev, so a failed poll in between does not hide a finish.
  */

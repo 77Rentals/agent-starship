@@ -31,8 +31,8 @@ const EXPECTED_ROOM: Record<string, RoomKey> = {
   "daily-social": "ops",
   "pricing-north": "ops",
   "pricing-south": "ops",
-  "blog": "science",
-  "newsletter": "science",
+  blog: "science",
+  newsletter: "science",
   "seo-audit": "science",
   outreach: "science",
   "away-team": "shuttle",
@@ -95,7 +95,7 @@ describe("ship layout", () => {
 
   it("has the nine rooms, none overlapping and each with a gap round it", () => {
     expect(ROOMS.map((r) => r.name).sort()).toEqual(
-      ["Bridge", "Comms", "Crew lounge", "Engineering", "Ops center", "Operations", "Pi deck", "Science lab", "Shuttle bay"].sort(),
+      ["Bridge", "Comms", "Crew lounge", "Engineering", "Ops center", "Operations", "Server deck", "Science lab", "Shuttle bay"].sort(),
     );
     const gap = 0.5;
     for (const a of ROOMS) {
@@ -125,7 +125,7 @@ describe("ship layout", () => {
     expect(xs).toEqual([...xs].sort((a, b) => a - b));
   });
 
-  it("gives every station a console in the room from the spec", () => {
+  it("gives every station a console in its expected room", () => {
     expect(stations).toHaveLength(25);
     expect(Object.keys(CONSOLES).sort()).toEqual(stations.map((s) => s.key).sort());
     expect(Object.keys(EXPECTED_ROOM).sort()).toEqual(stations.map((s) => s.key).sort());

@@ -14,7 +14,7 @@ export type Look = {
 /**
  * One look per station, in STATIONS order: captain, blog, newsletter, listings, social,
  * pricing-north, pricing-south, daily-social, seo-audit, outreach, away-team, the Ops center
- * (ops-lead, marketplace, orders, partners, data-sync, revenue, customers, channels), the Pi crew
+ * (ops-lead, marketplace, orders, partners, data-sync, revenue, customers, channels), the server crew
  * (home-server, ai-scout, clips, portrait), chat-bot, lookout. Neighbours in the list and desks
  * side by side never share hair style or skin.
  */
@@ -57,8 +57,8 @@ export function looksFor(stationIndex: number): Look {
 export type RoleProp = "tablet" | "calculator" | "phone" | "clipboard" | "magnifier";
 
 const PROPS: Record<string, RoleProp> = {
-  "blog": "tablet",
-  "newsletter": "tablet",
+  blog: "tablet",
+  newsletter: "tablet",
   "pricing-north": "calculator",
   "pricing-south": "calculator",
   social: "phone",
