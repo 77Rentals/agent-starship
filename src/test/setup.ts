@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // Tests that opt into the node environment have no window to patch.
 if (typeof window !== "undefined") {
